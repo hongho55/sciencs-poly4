@@ -81,17 +81,18 @@ main{
   background:var(--card);border:1px solid var(--bd);border-radius:22px;
   padding:16px;box-shadow:var(--sh);
 }
-button,select,input[type=text]{
+button,select,input[type=text],.btn-link{
   font:inherit;font-weight:600;color:var(--fg);
   border:1px solid var(--bd);background:var(--soft);border-radius:11px;
   padding:7px 12px;transition:transform .12s,border-color .12s,box-shadow .12s,background .12s;
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
 }
-button,select{cursor:pointer}
-input[type=text]{background:var(--card);cursor:text}
-button:hover,select:hover{border-color:var(--ac);transform:translateY(-1px)}
-button:active{transform:translateY(0)}
+button,select,.btn-link{cursor:pointer}
+input[type=text]{background:var(--card);cursor:text;display:inline-block}
+button:hover,select:hover,.btn-link:hover{border-color:var(--ac);transform:translateY(-1px)}
+button:active,.btn-link:active{transform:translateY(0)}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button:focus-visible,select:focus-visible,input:focus-visible,.btn-link:focus-visible,.cue:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .pri{
   color:#fff;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));
   box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 35%,transparent);
@@ -207,10 +208,9 @@ video#v{width:100%;max-height:50vh;display:block;background:#000}
 .sw input:focus-visible+i{outline:2px solid var(--ac);outline-offset:2px}
 input[type=range]{accent-color:var(--ac);vertical-align:middle;width:86px}
 .btn-on{background:color-mix(in srgb,var(--ac) 16%,var(--card));border-color:var(--ac);color:var(--ac)}
-.khint{display:inline-flex;align-items:center;gap:4px;color:var(--mu);font-size:.74rem}
 kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px solid var(--bd);border-bottom-width:2px;background:var(--card);color:var(--fg)}
 
-/* 타임라인 */
+/* 타임라인 (확대 시 태블릿 가로 스와이프 스크롤 허용: touch-action: pan-x pan-y) */
 .tl{margin-top:14px}
 .tlh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:8px}
 .tl-tools{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
@@ -218,15 +218,15 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
 .mono{font-variant-numeric:tabular-nums;color:var(--mu);font-weight:700;font-size:.84rem}
 .bar-scroll{
   overflow-x:auto;overflow-y:hidden;border:1px solid var(--bd);
-  border-radius:14px;background:var(--soft);
+  border-radius:14px;background:var(--soft);-webkit-overflow-scrolling:touch;
 }
-.bar{position:relative;min-height:198px;width:100%;user-select:none;touch-action:pan-y}
+.bar{position:relative;min-height:198px;width:100%;user-select:none;touch-action:pan-x pan-y}
 .bar.drop-target,.drop-zone-active{outline:3px solid var(--ac);outline-offset:-3px}
 .ruler{
   position:sticky;top:0;left:0;right:0;height:32px;
   background:color-mix(in srgb,var(--ac) 10%,var(--card));
-  border-bottom:1px solid var(--bd);z-index:6;cursor:ew-resize;
-  display:flex;align-items:center;
+  border-bottom:1px solid var(--bd);z-index:6;cursor:pointer;
+  display:flex;align-items:center;touch-action:pan-x;
 }
 .ruler-tick{
   position:absolute;top:0;bottom:0;border-left:1px solid var(--bd);
@@ -328,14 +328,13 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
 .mic-top{display:flex;align-items:stretch;gap:7px;margin-bottom:8px;flex-wrap:wrap}
 #recBtn{
   flex:1.25;min-width:140px;min-height:44px;padding:9px 12px;border-radius:12px;font-size:.9rem;font-weight:800;
-  display:flex;align-items:center;justify-content:center;gap:6px;
 }
 #holdRecBtn{
   flex:1;min-width:118px;min-height:44px;padding:9px 10px;border-radius:12px;font-size:.82rem;font-weight:800;
   background:var(--card);border:1.5px solid color-mix(in srgb,var(--ac2) 55%,transparent);color:var(--fg);
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;
 }
-#holdRecBtn.live,#recBtn.live,.m-rec.live{
+#holdRecBtn.live,#recBtn.live,.m-rec.live,#mHoldBtn.live{
   background:linear-gradient(135deg,#ef4444,#ec4899)!important;color:#fff!important;border:0!important;
   animation:pulseRec 1.2s infinite;
 }
@@ -386,6 +385,7 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
   margin-top:8px;padding:7px 9px;border-radius:12px;
   background:var(--card);border:1.5px solid color-mix(in srgb,var(--ac) 35%,transparent);
 }
+.last-rec.busy{opacity:.55;pointer-events:none}
 .last-rec span{font-size:.73rem;font-weight:800;color:var(--ac)}
 .last-rec input{flex:1;min-width:90px;padding:4px 8px;font-size:.78rem;border-radius:8px}
 .last-rec button{padding:4px 8px;font-size:.74rem;border-radius:8px}
@@ -442,7 +442,7 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
   border:1px solid color-mix(in srgb,var(--c) 40%,transparent);
 }
 .snd-ico:hover{transform:none;border-color:var(--ac)}
-.snd-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;cursor:pointer;text-align:left;background:none;border:0;padding:0}
+.snd-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;cursor:pointer;text-align:left;background:none;border:0;padding:0;align-items:stretch}
 .snd-body:hover{transform:none}
 .snd-body b{font-size:.78rem;font-weight:700;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .snd-body small{font-size:.68rem;color:var(--mu);font-variant-numeric:tabular-nums}
@@ -476,9 +476,10 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
 .save-name-row label{font-size:.78rem;font-weight:800;white-space:nowrap;color:var(--fg)}
 .save-name-row input{flex:1;min-width:0;padding:6px 10px;font-size:.84rem}
 .acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.alt-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}
 .alt-link{
-  margin-top:10px;background:none;border:0;color:var(--mu);font-size:.75rem;
-  text-decoration:underline;padding:4px 8px;
+  background:none;border:0;color:var(--mu);font-size:.75rem;
+  text-decoration:underline;padding:4px 6px;
 }
 .alt-link:hover{color:var(--ac);transform:none}
 
@@ -555,7 +556,6 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
       </div>
     </div>
 
-    <!-- 태블릿/모바일용 영상 바로 아래 고정 컨트롤 도크 -->
     <div class="mobile-dock" id="mobileDock" hidden>
       <button id="mPlayBtn" type="button">▶ 재생</button>
       <button id="mBackBtn" type="button">⏪ -3초</button>
@@ -600,7 +600,7 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
 
     <ul id="list"></ul>
     <p class="note">
-      💡 <b>사용 팁:</b> 눈금자에서 위치를 탭한 뒤 오른쪽 소리 카드를 누르면 바로 배치돼요. 타임라인 막대를 클릭하면 <kbd>←</kbd><kbd>→</kbd> 키로 0.1초 미세 이동, <kbd>Delete</kbd>로 삭제할 수 있어요. (<kbd>Space</kbd> 재생 · <kbd>R</kbd> 녹음 · <kbd>Ctrl+Z</kbd> 되돌리기)
+      💡 <b>사용 팁:</b> 눈금자나 빈 공간을 탭해 위치를 옮긴 뒤 오른쪽 소리 카드를 누르면 바로 배치돼요. 확대했을 땐 빈 공간을 좌우로 밀어 스크롤하세요. 타임라인 막대를 선택하면 <kbd>←</kbd><kbd>→</kbd> 키로 0.1초 미세 이동, <kbd>Delete</kbd>로 삭제할 수 있어요. (<kbd>Space</kbd> 재생 · <kbd>R</kbd> 녹음 · <kbd>Ctrl+Z</kbd> 되돌리기)
     </p>
   </section>
 
@@ -630,7 +630,7 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
       </div>
 
       <div class="mic-quick-row">
-        <label class="opt-pill" title="녹음 전 3·2·1 카운트다운을 보여줘 모둠원끼리 호흡을 맞추기 좋아요">
+        <label class="opt-pill" title="녹음 전 3·2·1 카운트다운(3초)을 보여줘 모둠원끼리 호흡을 맞추기 좋아요">
           <input type="checkbox" id="optCountdown"> ⏱ 3초 카운트다운
         </label>
         <span style="font-size:.71rem;color:var(--mu)">🎧 이어폰 추천</span>
@@ -693,9 +693,12 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
     </div>
     <div class="acts">
       <button id="oc" type="button"></button>
-      <button id="os" class="pri" type="button" hidden>💾 파일로 저장하기</button>
+      <a id="os" class="pri btn-link" hidden download="foley.mp4">💾 파일로 저장하기</a>
     </div>
-    <button id="retryWebmBtn" class="alt-link" type="button" hidden>영상이 안 열리나요? WebM 형식으로 다시 만들기</button>
+    <div class="alt-row" id="expAltRow" hidden>
+      <a id="openBlobLink" class="alt-link" target="_blank" rel="noopener">아이패드 저장이 안 되면 새 탭에서 열기</a>
+      <button id="retryWebmBtn" class="alt-link" type="button">WebM 형식으로 다시 만들기</button>
+    </div>
   </div>
 </div>
 
@@ -731,7 +734,7 @@ if (location.protocol === 'file:') {
 
 let AC, M, LIMITER, DEST, OG, SILENT_KEEPALIVE = false;
 let act = [], cues = [], uid = 0, last = -1;
-let muteOrig = true; // 폴리 실습 기본: 원본 소리 끄기 ON
+let muteOrig = true;
 let compareOrigMode = false;
 let recing = false, fname = 'foley';
 let prevNode = null, prevIdx = -1;
@@ -743,27 +746,52 @@ const cuesByVideo = {};
 const ALL = [];
 const HUES = [340, 24, 155, 205, 265, 42, 180, 305];
 
-// Undo 히스토리 스택
+// Undo 히스토리 스택 (사운드 목록 + 영상별 큐 전체 스냅샷)
 const undoStack = [];
 const MAX_UNDO = 30;
 
-// 녹음 모드 ('sfx' | 'dub') 및 세션 상태
+// 녹음 모드 및 직렬화 상태
 let recMode = 'sfx';
 let micStarting = false;
 let activeMicSession = null;
 let micCount = 0;
+let recSeqCounter = 0;
+let latestCompletedRecSeq = 0;
+let recFinalizeChain = Promise.resolve();
 let lastRecordedSoundIdx = -1;
 let countdownTimer = null;
 let countdownCancelFn = null;
+let activeHoldToken = null;
 
-// 내보내기 미리보기 URL 정리
+// 내보내기 미리보기 URL 및 현재 확장자
 let exportBlobUrl = null;
+let exportFinalExt = 'mp4';
 
-// 저장된 작성자/모둠명 복원
+// IndexedDB 저장 직렬화 상태
+let draftSaveTimer = null;
+let draftSaveInFlight = false;
+let draftSavePending = false;
+let draftQuotaWarned = false;
+
 try {
   const savedAuthor = localStorage.getItem('foley_author_name');
   if (savedAuthor) $('authorName').value = savedAuthor;
 } catch (e) {}
+
+function isRecordingBusy() {
+  return Boolean(micStarting || activeMicSession || countdownCancelFn);
+}
+
+function syncBusyUI() {
+  const busy = isRecordingBusy() || recing;
+  $('lastRecBar').classList.toggle('busy', busy);
+  $('lastRecName').disabled = busy;
+  $('lastRecPlay').disabled = busy;
+  $('lastRecRedo').disabled = busy;
+  $('chg').disabled = busy;
+  $('showGridBtn').disabled = busy;
+  $('vpChips').querySelectorAll('button').forEach(b => { b.disabled = busy; });
+}
 
 // ===== Web Audio 초기화 =====
 function ensureAudio() {
@@ -837,7 +865,6 @@ function applyOrigMuteUI() {
   }
 }
 
-// <video controls> 내부 음소거 버튼과 #mu 동기화
 v.addEventListener('volumechange', () => {
   if (OG && v.muted) {
     muteOrig = true;
@@ -869,8 +896,7 @@ function computePeaks(buf, bins = 44) {
 function buildWaveformSvg(peaks, colorCss, cls = 'wf-mini') {
   if (!peaks || !peaks.length) return '';
   const n = peaks.length;
-  const w = 100;
-  const bw = w / n;
+  const bw = 100 / n;
   let rects = '';
   for (let i = 0; i < n; i++) {
     const h = Math.max(12, Math.round(peaks[i] * 86));
@@ -880,7 +906,7 @@ function buildWaveformSvg(peaks, colorCss, cls = 'wf-mini') {
   return `<svg class="${cls}" viewBox="0 0 100 100" preserveAspectRatio="none" fill="${colorCss}">${rects}</svg>`;
 }
 
-// ===== WAV 직렬화 & IndexedDB 자동 임시 저장 =====
+// ===== WAV 직렬화 & 직렬화된 IndexedDB 자동 임시 저장 =====
 function audioBufferToWav(buf) {
   const numCh = buf.numberOfChannels;
   const sr = buf.sampleRate;
@@ -934,36 +960,80 @@ function openDraftDB() {
   });
 }
 
-let draftSaveTimer = null;
 function scheduleDraftSave() {
   clearTimeout(draftSaveTimer);
-  draftSaveTimer = setTimeout(saveDraftNow, 450);
+  draftSaveTimer = setTimeout(() => { saveDraftNow(); }, 450);
 }
 
+// 직렬화 + 트랜잭션 완료 대기 + 에러/용량 안내
 async function saveDraftNow() {
+  if (draftSaveInFlight) {
+    draftSavePending = true;
+    return;
+  }
+  draftSaveInFlight = true;
   try {
-    if (curVideoId) cuesByVideo[curVideoId] = cues;
-    const db = await openDraftDB();
-    const tx = db.transaction(IDB_STORE, 'readwrite');
-    const store = tx.objectStore(IDB_STORE);
-    if (ALL.length === 0 && cues.length === 0) {
-      store.delete('latest');
-      return;
+    do {
+      draftSavePending = false;
+      if (curVideoId) cuesByVideo[curVideoId] = cues;
+
+      const db = await openDraftDB();
+      if (ALL.length === 0 && cues.length === 0) {
+        await new Promise((res, rej) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete('latest');
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+          tx.onabort = () => rej(tx.error || new Error('aborted'));
+        });
+        continue;
+      }
+
+      // 인터랙션 프레임을 막지 않도록 WAV 인코딩 사이 yield
+      const serializedSounds = [];
+      for (const s of ALL) {
+        if (!s._wav) {
+          await new Promise(r => setTimeout(r, 0));
+          s._wav = audioBufferToWav(s.buf);
+        }
+        serializedSounds.push({ n: s.n, dur: s.dur, hue: s.hue, peaks: s.peaks, wav: s._wav });
+      }
+
+      const hasCustomVideoCues = Object.entries(cuesByVideo).some(
+        ([k, arr]) => String(k).startsWith('custom_') && Array.isArray(arr) && arr.length > 0
+      );
+      const presetCuesOnly = {};
+      Object.entries(cuesByVideo).forEach(([k, arr]) => {
+        if (!String(k).startsWith('custom_')) presetCuesOnly[k] = arr.map(c => ({ ...c }));
+      });
+
+      const payload = {
+        savedAt: Date.now(),
+        curVideoId: curVideoId && !String(curVideoId).startsWith('custom_') ? curVideoId : null,
+        hasCustomVideoCues,
+        micCount,
+        uid,
+        sounds: serializedSounds,
+        cuesByVideo: presetCuesOnly
+      };
+
+      await new Promise((res, rej) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(payload, 'latest');
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+        tx.onabort = () => rej(tx.error || new Error('aborted'));
+      });
+    } while (draftSavePending);
+  } catch (e) {
+    console.warn('Draft save failed:', e);
+    if (!draftQuotaWarned) {
+      draftQuotaWarned = true;
+      toast('⚠️ 임시 저장 공간이 부족하거나 제한되어 있어요. 작업 후 완성본을 바로 저장해 두세요.');
     }
-    const serializedSounds = ALL.map(s => {
-      if (!s._wav) s._wav = audioBufferToWav(s.buf);
-      return { n: s.n, dur: s.dur, hue: s.hue, peaks: s.peaks, wav: s._wav };
-    });
-    const payload = {
-      savedAt: Date.now(),
-      curVideoId: curVideoId && !String(curVideoId).startsWith('custom_') ? curVideoId : null,
-      micCount,
-      uid,
-      sounds: serializedSounds,
-      cuesByVideo: JSON.parse(JSON.stringify(cuesByVideo))
-    };
-    store.put(payload, 'latest');
-  } catch (e) {}
+  } finally {
+    draftSaveInFlight = false;
+  }
 }
 
 async function loadDraftPayload() {
@@ -981,7 +1051,11 @@ async function loadDraftPayload() {
 async function clearDraftDB() {
   try {
     const db = await openDraftDB();
-    db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).delete('latest');
+    await new Promise(resolve => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).delete('latest');
+      tx.oncomplete = tx.onerror = tx.onabort = resolve;
+    });
   } catch (e) {}
 }
 
@@ -989,30 +1063,61 @@ async function checkPendingDraft() {
   const draft = await loadDraftPayload();
   if (!draft || !draft.sounds || !draft.sounds.length) return;
   const totalCues = Object.values(draft.cuesByVideo || {}).reduce((acc, a) => acc + (a?.length || 0), 0);
-  $('restoreText').textContent = `💾 이전 작업이 임시 저장되어 있어요 (효과음 ${draft.sounds.length}개 · 배치 ${totalCues}개)`;
+  const customNote = draft.hasCustomVideoCues ? ' · 직접 올린 영상은 다시 열어 주세요' : '';
+  $('restoreText').textContent = `💾 이전 작업이 임시 저장되어 있어요 (효과음 ${draft.sounds.length}개 · 배치 ${totalCues}개${customNote})`;
   $('restoreBar').hidden = false;
 
   $('restoreYes').onclick = async () => {
     ensureAudio();
     $('restoreBar').hidden = true;
     ALL.length = 0;
-    for (const s of draft.sounds) {
+    const indexMap = new Map();
+    let failedSounds = 0;
+    for (let oldIdx = 0; oldIdx < draft.sounds.length; oldIdx++) {
+      const s = draft.sounds[oldIdx];
       try {
         const buf = await decodeAudioCompat(s.wav);
+        const newIdx = ALL.length;
+        indexMap.set(oldIdx, newIdx);
         ALL.push({ n: s.n, dur: buf.duration, buf, hue: s.hue, peaks: s.peaks || computePeaks(buf), _wav: s.wav });
-      } catch (e) {}
+      } catch (e) {
+        failedSounds++;
+      }
     }
-    micCount = draft.micCount || ALL.length;
-    uid = draft.uid || 100;
+
+    let maxCueId = 0;
+    let droppedCues = 0;
     Object.keys(cuesByVideo).forEach(k => delete cuesByVideo[k]);
-    Object.assign(cuesByVideo, draft.cuesByVideo || {});
+    Object.entries(draft.cuesByVideo || {}).forEach(([vidId, arr]) => {
+      const remapped = [];
+      for (const c of (arr || [])) {
+        const mappedS = indexMap.get(c.s);
+        if (mappedS === undefined) { droppedCues++; continue; }
+        const cid = Number(c.id) || (++maxCueId);
+        if (cid > maxCueId) maxCueId = cid;
+        remapped.push({ ...c, id: cid, s: mappedS });
+      }
+      cuesByVideo[vidId] = remapped;
+    });
+
+    micCount = Math.max(micCount, draft.micCount || ALL.length);
+    uid = Math.max(uid, draft.uid || 0, maxCueId);
+    undoStack.length = 0;
+    $('undoBtn').disabled = true;
     drawPal();
     if (draft.curVideoId && PRESET_VIDEOS.some(x => x.id === draft.curVideoId)) {
-      selectPresetVideo(draft.curVideoId, true);
+      selectPresetVideo(draft.curVideoId, true, false);
     } else {
+      cues = curVideoId ? (cuesByVideo[curVideoId] || []) : [];
       draw();
     }
-    toast('이전 작업을 복구했어요!');
+    if (failedSounds > 0) {
+      toast(`이전 작업을 복구했어요. (손상된 소리 ${failedSounds}개 · 배치 ${droppedCues}개 제외)`);
+    } else if (draft.hasCustomVideoCues) {
+      toast('효과음을 복구했어요! 직접 올린 영상은 다시 열어 주세요.');
+    } else {
+      toast('이전 작업을 복구했어요!');
+    }
   };
   $('restoreNo').onclick = async () => {
     $('restoreBar').hidden = true;
@@ -1020,7 +1125,6 @@ async function checkPendingDraft() {
   };
 }
 
-// 실수 새로고침/뒤로가기 방지
 window.addEventListener('beforeunload', e => {
   if (ALL.length > 0 || cues.length > 0) {
     e.preventDefault();
@@ -1028,11 +1132,17 @@ window.addEventListener('beforeunload', e => {
   }
 });
 
-// ===== Undo 히스토리 =====
+// ===== 통합 Undo 히스토리 (사운드 보관함 + 타임라인 모두 복원) =====
 function pushUndo(label = '') {
+  if (curVideoId) cuesByVideo[curVideoId] = cues;
+  const cuesCopy = {};
+  Object.entries(cuesByVideo).forEach(([k, arr]) => {
+    cuesCopy[k] = (arr || []).map(c => ({ ...c }));
+  });
   undoStack.push({
     videoId: curVideoId,
-    cues: cues.map(c => ({ ...c })),
+    sounds: ALL.map(s => ({ ...s })),
+    cuesByVideo: cuesCopy,
     label
   });
   if (undoStack.length > MAX_UNDO) undoStack.shift();
@@ -1041,17 +1151,30 @@ function pushUndo(label = '') {
 
 function doUndo() {
   if (!undoStack.length) { toast('되돌릴 작업이 없어요.'); return; }
+  if (isRecordingBusy() || recing) { toast('녹음이나 저장 중에는 되돌릴 수 없어요.'); return; }
   const snap = undoStack.pop();
   $('undoBtn').disabled = undoStack.length === 0;
   stopAll();
-  if (snap.videoId && snap.videoId === curVideoId) {
-    cues = snap.cues.filter(c => ALL[c.s]);
-    cuesByVideo[curVideoId] = cues;
-  } else if (snap.videoId) {
-    cuesByVideo[snap.videoId] = snap.cues.filter(c => ALL[c.s]);
-  }
+
+  ALL.length = 0;
+  snap.sounds.forEach(s => ALL.push({ ...s }));
+
+  Object.keys(cuesByVideo).forEach(k => delete cuesByVideo[k]);
+  Object.entries(snap.cuesByVideo).forEach(([k, arr]) => {
+    cuesByVideo[k] = arr.map(c => ({ ...c }));
+  });
+
   selectedCueId = null;
-  draw();
+  lastRecordedSoundIdx = -1;
+  $('lastRecBar').hidden = true;
+
+  if (snap.videoId && snap.videoId !== curVideoId && PRESET_VIDEOS.some(x => x.id === snap.videoId)) {
+    selectPresetVideo(snap.videoId, true, false);
+  } else {
+    cues = curVideoId ? (cuesByVideo[curVideoId] || []) : [];
+    drawPal();
+    draw();
+  }
   scheduleDraftSave();
   toast(snap.label ? `↩️ '${snap.label}' 되돌렸어요.` : '↩️ 이전 상태로 되돌렸어요.');
 }
@@ -1059,8 +1182,9 @@ $('undoBtn').onclick = () => { ensureAudio(); doUndo(); };
 
 // ===== 영상 선택 & 재생 컨트롤 =====
 function renderVideoSelectors() {
+  const busy = isRecordingBusy() || recing;
   $('vpChips').innerHTML = PRESET_VIDEOS.map(vid =>
-    `<button class="vp-chip${curVideoId === vid.id ? ' on' : ''}" type="button" data-vid="${vid.id}">${vid.emoji} ${vid.title}</button>`
+    `<button class="vp-chip${curVideoId === vid.id ? ' on' : ''}" type="button" data-vid="${vid.id}"${busy ? ' disabled' : ''}>${vid.emoji} ${vid.title}</button>`
   ).join('');
 
   $('vpGrid').innerHTML = PRESET_VIDEOS.map(vid => `
@@ -1091,11 +1215,15 @@ function syncPlayBtns() {
   $('mPlayBtn').textContent = txt;
 }
 
-function selectPresetVideo(id, skipAutoPlay = false) {
+function selectPresetVideo(id, skipAutoPlay = false, saveCurrentCues = true) {
+  if (isRecordingBusy() || recing) {
+    toast('녹음이나 저장이 끝난 뒤에 영상을 바꿀 수 있어요.');
+    return;
+  }
   ensureAudio();
   const vid = PRESET_VIDEOS.find(x => x.id === id);
   if (!vid) return;
-  if (curVideoId) cuesByVideo[curVideoId] = cues;
+  if (saveCurrentCues && curVideoId) cuesByVideo[curVideoId] = cues;
   curVideoId = vid.id;
   cues = cuesByVideo[curVideoId] || [];
   selectedCueId = null;
@@ -1109,6 +1237,7 @@ function selectPresetVideo(id, skipAutoPlay = false) {
   $('showGridBtn').hidden = false;
   applyOrigMuteUI();
   renderVideoSelectors();
+  drawPal();
 
   const cands = (vid.candidates || [vid.file]).filter(Boolean);
   let cIdx = 0;
@@ -1143,13 +1272,28 @@ $('vpGrid').onclick = e => {
   if (b) selectPresetVideo(b.dataset.vid);
 };
 $('showGridBtn').onclick = $('chg').onclick = () => {
+  if (isRecordingBusy() || recing) {
+    toast('녹음이나 저장이 끝난 뒤에 영상을 바꿀 수 있어요.');
+    return;
+  }
   v.pause();
   $('vpGridWrap').hidden = !$('vpGridWrap').hidden;
 };
-$('customVidBtn').onclick = () => { ensureAudio(); $('f').click(); };
+$('customVidBtn').onclick = () => {
+  if (isRecordingBusy() || recing) {
+    toast('녹음이나 저장이 끝난 뒤에 영상을 열 수 있어요.');
+    return;
+  }
+  ensureAudio();
+  $('f').click();
+};
 
 function loadCustomVideoFile(file) {
   if (!file) return;
+  if (isRecordingBusy() || recing) {
+    toast('녹음이나 저장이 끝난 뒤에 영상을 바꿀 수 있어요.');
+    return;
+  }
   ensureAudio();
   if (curVideoId) cuesByVideo[curVideoId] = cues;
   curVideoId = 'custom_' + Date.now();
@@ -1303,6 +1447,7 @@ function escapeHtml(str) {
 
 // ===== 효과음 보관함 관리 =====
 function removeCustomSound(idx) {
+  if (!ALL[idx]) return;
   const name = ALL[idx].n;
   pushUndo(`'${name}' 삭제`);
   stopAll();
@@ -1319,14 +1464,15 @@ function removeCustomSound(idx) {
   cues = cleanCues(cues);
   Object.keys(cuesByVideo).forEach(k => { cuesByVideo[k] = cleanCues(cuesByVideo[k]); });
   drawPal(); draw(); scheduleDraftSave();
-  toast(`'${name}' 소리를 삭제했어요.`);
+  toast(`'${name}' 소리를 삭제했어요. (↩️ 되돌리기 가능)`);
 }
 
 function renameSound(idx) {
   const s = ALL[idx];
   if (!s) return;
   const next = prompt('소리 이름을 바꿔 보세요:', s.n);
-  if (next && next.trim()) {
+  if (next && next.trim() && next.trim() !== s.n) {
+    pushUndo('이름 바꾸기');
     s.n = next.trim().slice(0, 22);
     if (lastRecordedSoundIdx === idx) $('lastRecName').value = s.n;
     drawPal(); draw(); scheduleDraftSave();
@@ -1336,6 +1482,7 @@ function renameSound(idx) {
 function clearCustomSounds() {
   if (!ALL.length) return;
   if (!confirm(`보관함에 있는 효과음 ${ALL.length}개를 모두 지울까요?`)) return;
+  pushUndo('보관함 모두 삭제');
   stopAll();
   ALL.length = 0;
   cues = [];
@@ -1345,7 +1492,7 @@ function clearCustomSounds() {
   Object.keys(cuesByVideo).forEach(k => { cuesByVideo[k] = []; });
   $('msg').textContent = '';
   drawPal(); draw(); scheduleDraftSave();
-  toast('보관함 소리를 모두 삭제했어요.');
+  toast('보관함 소리를 모두 삭제했어요. (↩️ 되돌리기 가능)');
 }
 
 function drawPal() {
@@ -1453,7 +1600,6 @@ function renderTrimCanvas() {
   const x1 = (st / dur) * w;
   const x2 = (en / dur) * w;
 
-  // 선택 구간 강조
   ctx.fillStyle = 'rgba(109,74,255,0.14)';
   ctx.fillRect(x1, 0, Math.max(2, x2 - x1), h);
 
@@ -1521,6 +1667,7 @@ $('trimApplyBtn').onclick = () => {
   const s = ALL[trimIdx];
   if (!s) return;
   ensureAudio();
+  pushUndo(`'${s.n}' 자르기`);
   const sr = s.buf.sampleRate;
   const startIdx = Math.max(0, Math.floor(+$('trimStart').value * sr));
   const endIdx = Math.min(s.buf.length, Math.ceil(+$('trimEnd').value * sr));
@@ -1684,7 +1831,7 @@ function processAudioBuffer(buf, doTrim, doNorm, ignoreClickMargin = false, nois
   return { buf: out, silent: false, trimOffsetSec: startIdx / sr };
 }
 
-// ===== 2모드 전환 (효과음 따기 vs 보면서 더빙) =====
+// ===== 2모드 전환 =====
 function setRecMode(mode) {
   recMode = mode;
   const isDub = mode === 'dub';
@@ -1699,7 +1846,7 @@ function setRecMode(mode) {
 $('modeSfx').onclick = () => setRecMode('sfx');
 $('modeDub').onclick = () => setRecMode('dub');
 
-// ===== 내장 마이크 녹음 (클릭 + 꾹 누르기 + 3초 카운트다운) =====
+// ===== 내장 마이크 녹음 (완전한 예외/홀드 포인터/세션 직렬화) =====
 function drawIdleMeter() {
   const cvs = $('recMeter');
   const ctx = cvs.getContext('2d');
@@ -1775,6 +1922,7 @@ function cleanupMicSession(session) {
     session.stream = null;
   }
   if (session.mutedDuringDub) {
+    session.mutedDuringDub = false;
     applyOrigMuteUI();
   }
   if (activeMicSession === session) {
@@ -1782,12 +1930,14 @@ function cleanupMicSession(session) {
     drawIdleMeter();
     setRecBtnsLive(false);
   }
+  syncBusyUI();
 }
 
 function cancelCountdown() {
   if (countdownCancelFn) { countdownCancelFn(); countdownCancelFn = null; }
 }
 
+// 정확한 1초(1000ms) 간격 3초 카운트다운
 function runCountdown(seconds = 3) {
   return new Promise(resolve => {
     const hasStage = !$('vStage').hidden;
@@ -1800,10 +1950,12 @@ function runCountdown(seconds = 3) {
       countdownCancelFn = null;
       $('cdOv').hidden = true;
       $('recBtn').textContent = '🎙️ 눌러서 녹음 시작';
+      syncBusyUI();
       resolve(ok);
     };
     countdownCancelFn = () => finish(false);
     $('cdCancel').onclick = () => finish(false);
+    syncBusyUI();
 
     const showStep = n => {
       if (hasStage) {
@@ -1820,17 +1972,21 @@ function runCountdown(seconds = 3) {
       rem--;
       if (rem <= 0) finish(true);
       else showStep(rem);
-    }, 750);
+    }, 1000);
   });
 }
 
 async function startMicRecording(opts = {}) {
-  const { isHold = false, skipCountdown = false } = opts;
+  const { isHold = false, skipCountdown = false, holdToken = null } = opts;
   if (micStarting || activeMicSession || recing) return;
   if (countdownCancelFn) { cancelCountdown(); return; }
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     toast('이 환경에서는 마이크 녹음을 지원하지 않아요. (https:// 또는 localhost 필요)');
+    return;
+  }
+  if (typeof window.MediaRecorder !== 'function') {
+    toast('이 브라우저에서는 녹음(MediaRecorder)을 지원하지 않아요. 최신 크롬·사파리에서 열어 주세요.');
     return;
   }
   ensureAudio();
@@ -1841,8 +1997,11 @@ async function startMicRecording(opts = {}) {
     if (!ok) { toast('녹음을 취소했어요.'); return; }
   }
 
+  if (holdToken?.released) return;
+
   micStarting = true;
   const session = {
+    seq: ++recSeqCounter,
     stream: null,
     recorder: null,
     chunks: [],
@@ -1852,6 +2011,7 @@ async function startMicRecording(opts = {}) {
     recording: false,
     cancelled: false,
     isHold,
+    holdToken,
     startedAt: 0,
     videoId: curVideoId,
     micVideoTime: 0,
@@ -1860,6 +2020,7 @@ async function startMicRecording(opts = {}) {
     latencyComp: 0.06
   };
   activeMicSession = session;
+  syncBusyUI();
 
   try {
     session.stream = await navigator.mediaDevices.getUserMedia({
@@ -1875,7 +2036,7 @@ async function startMicRecording(opts = {}) {
     return;
   }
 
-  if (session.cancelled) {
+  if (session.cancelled || session.holdToken?.released || document.hidden) {
     micStarting = false;
     cleanupMicSession(session);
     return;
@@ -1887,16 +2048,28 @@ async function startMicRecording(opts = {}) {
     if (rawLat > 0) session.latencyComp = Math.min(0.15, Math.max(0.03, rawLat));
   } catch (e) {}
 
-  session.analyser = AC.createAnalyser();
-  session.analyser.fftSize = 256;
-  session.source = AC.createMediaStreamSource(session.stream);
-  session.source.connect(session.analyser);
+  let recorder, mt = null;
+  try {
+    session.analyser = AC.createAnalyser();
+    session.analyser.fftSize = 256;
+    session.source = AC.createMediaStreamSource(session.stream);
+    session.source.connect(session.analyser);
 
-  const audioTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
-  const mt = window.MediaRecorder ? audioTypes.find(t => MediaRecorder.isTypeSupported(t)) : null;
+    const audioTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    if (typeof MediaRecorder.isTypeSupported === 'function') {
+      mt = audioTypes.find(t => MediaRecorder.isTypeSupported(t)) || null;
+    }
+    recorder = new MediaRecorder(session.stream, mt ? { mimeType: mt } : undefined);
+    session.recorder = recorder;
+  } catch (err) {
+    console.error('MediaRecorder init error:', err);
+    micStarting = false;
+    cleanupMicSession(session);
+    toast('녹음기를 시작하지 못했어요. 브라우저를 새로고침하거나 다른 브라우저를 써 보세요.');
+    return;
+  }
+
   const localChunks = session.chunks;
-  const recorder = new MediaRecorder(session.stream, mt ? { mimeType: mt } : undefined);
-  session.recorder = recorder;
   recorder.ondataavailable = e => { if (e.data && e.data.size) localChunks.push(e.data); };
 
   const hasVideo = Boolean(v.src && $('vpGridWrap').hidden);
@@ -1914,8 +2087,9 @@ async function startMicRecording(opts = {}) {
     session.startedVideoPlayback = true;
     try { await v.play(); } catch (e) { session.startedVideoPlayback = false; }
   }
-  if (session.cancelled) {
+  if (session.cancelled || session.holdToken?.released || document.hidden) {
     micStarting = false;
+    if (session.startedVideoPlayback && !v.paused) v.pause();
     cleanupMicSession(session);
     return;
   }
@@ -1923,66 +2097,81 @@ async function startMicRecording(opts = {}) {
   session.micVideoTime = hasVideo ? (v.currentTime || 0) : 0;
   const shouldAutoCue = hasVideo && isDubMode;
 
-  recorder.onstop = async () => {
+  recorder.onstop = () => {
     const mime = recorder.mimeType || mt || 'audio/webm';
     const blob = new Blob(localChunks, { type: mime });
     cleanupMicSession(session);
 
-    if (blob.size < 200) {
-      toast('녹음이 너무 짧아서 저장되지 않았어요.');
-      return;
-    }
-
-    $('msg').textContent = '방금 녹음한 소리를 다듬는 중이에요...';
-    try {
-      const ab = await blob.arrayBuffer();
-      const rawBuf = await decodeAudioCompat(ab);
-      const { buf, silent, trimOffsetSec } = processAudioBuffer(
-        rawBuf,
-        $('optTrim').checked,
-        $('optNorm').checked,
-        true,
-        $('optNoisy').checked
-      );
-      if (silent) {
-        $('msg').textContent = '소리가 거의 들리지 않았어요. 마이크에 조금 더 가까이 대고 녹음해 보세요.';
-        toast('소리가 너무 작거나 무음이에요!');
+    // 녹음 디코딩 및 UI 갱신 직렬화 (연속 녹음 시 경합 방지)
+    recFinalizeChain = recFinalizeChain.then(async () => {
+      if (blob.size < 200) {
+        toast('녹음이 너무 짧아서 저장되지 않았어요.');
         return;
       }
 
-      micCount++;
-      const name = `내 녹음 ${micCount}`;
-      const hue = HUES[ALL.length % HUES.length];
-      ALL.push({ n: name, dur: buf.duration, buf, hue, peaks: computePeaks(buf), _wav: null });
-      const idx = ALL.length - 1;
-      lastRecordedSoundIdx = idx;
-      $('lastRecName').value = name;
-      $('lastRecBar').hidden = false;
-      drawPal();
+      $('msg').textContent = '방금 녹음한 소리를 다듬는 중이에요...';
+      try {
+        const ab = await blob.arrayBuffer();
+        const rawBuf = await decodeAudioCompat(ab);
+        const { buf, silent, trimOffsetSec } = processAudioBuffer(
+          rawBuf,
+          $('optTrim').checked,
+          $('optNorm').checked,
+          true,
+          $('optNoisy').checked
+        );
+        if (silent) {
+          $('msg').textContent = '소리가 거의 들리지 않았어요. 마이크에 조금 더 가까이 대고 녹음해 보세요.';
+          toast('소리가 너무 작거나 무음이에요!');
+          return;
+        }
 
-      if (shouldAutoCue) {
-        const placedTime = Math.max(0, session.micVideoTime + trimOffsetSec - session.latencyComp);
-        const finalT = addCueAt(idx, placedTime, true, session.videoId);
-        $('msg').textContent = `'${name}' (${buf.duration.toFixed(1)}초)을 ${fmt(finalT)} 위치에 바로 넣었어요!`;
-        toast(`🎬 '${name}' 타임라인 자동 배치 완료!`);
-      } else {
-        $('msg').textContent = `'${name}' (${buf.duration.toFixed(1)}초)이 보관함에 추가되었어요!`;
-        scheduleDraftSave();
-        play(idx, 0, null, true, 1);
+        micCount++;
+        const name = `내 녹음 ${micCount}`;
+        const hue = HUES[ALL.length % HUES.length];
+        ALL.push({ n: name, dur: buf.duration, buf, hue, peaks: computePeaks(buf), _wav: null });
+        const idx = ALL.length - 1;
+        if (session.seq >= latestCompletedRecSeq) {
+          latestCompletedRecSeq = session.seq;
+          lastRecordedSoundIdx = idx;
+          $('lastRecName').value = name;
+          $('lastRecBar').hidden = false;
+        }
+        drawPal();
+
+        if (shouldAutoCue) {
+          const placedTime = Math.max(0, session.micVideoTime + trimOffsetSec - session.latencyComp);
+          const finalT = addCueAt(idx, placedTime, true, session.videoId);
+          $('msg').textContent = `'${name}' (${buf.duration.toFixed(1)}초)을 ${fmt(finalT)} 위치에 바로 넣었어요!`;
+          toast(`🎬 '${name}' 타임라인 자동 배치 완료!`);
+        } else {
+          $('msg').textContent = `'${name}' (${buf.duration.toFixed(1)}초)이 보관함에 추가되었어요!`;
+          scheduleDraftSave();
+          if (!isRecordingBusy()) play(idx, 0, null, true, 1);
+        }
+      } catch (err) {
+        console.error('Recorded decode error:', err);
+        $('msg').textContent = '녹음 처리에 실패했어요. 다시 한 번 녹음해 보세요.';
       }
-    } catch (err) {
-      console.error('Recorded decode error:', err);
-      $('msg').textContent = '녹음 처리에 실패했어요. 다시 한 번 녹음해 보세요.';
-    }
+    });
   };
 
-  session.recording = true;
-  session.startedAt = performance.now();
-  micStarting = false;
-  setRecBtnsLive(true, isHold);
-  $('recTime').textContent = '0.0초';
-  recorder.start(100);
-  startMeterLoop(session);
+  try {
+    session.recording = true;
+    session.startedAt = performance.now();
+    micStarting = false;
+    setRecBtnsLive(true, isHold);
+    $('recTime').textContent = '0.0초';
+    recorder.start(100);
+    startMeterLoop(session);
+    syncBusyUI();
+  } catch (err) {
+    console.error('MediaRecorder start error:', err);
+    micStarting = false;
+    if (session.startedVideoPlayback && !v.paused) v.pause();
+    cleanupMicSession(session);
+    toast('녹음을 시작하지 못했어요. 다시 시도해 주세요.');
+  }
 }
 
 function stopMicRecording() {
@@ -1998,6 +2187,7 @@ function stopMicRecording() {
   activeMicSession = null;
   drawIdleMeter();
   setRecBtnsLive(false);
+  syncBusyUI();
   if (session.startedVideoPlayback && !v.paused) v.pause();
   try {
     if (session.recorder && session.recorder.state !== 'inactive') session.recorder.stop();
@@ -2018,29 +2208,49 @@ $('retryMicBtn').onclick = () => {
   startMicRecording({ isHold: false, skipCountdown: true });
 };
 
-// 모둠 태블릿용 꾹 눌러서 녹음 (Pointer Events: 터치/마우스 공통)
+// 모둠 태블릿용 꾹 눌러서 녹음 (pointerId + lostpointercapture + visibilitychange + blur 방어)
+function releaseHoldToken(token) {
+  if (!token || token.released) return;
+  token.released = true;
+  if (activeHoldToken === token) activeHoldToken = null;
+  if (activeMicSession?.holdToken === token) stopMicRecording();
+}
+
 function bindHoldButton(btn) {
   const onDown = e => {
     e.preventDefault();
     ensureAudio();
-    if (activeMicSession || micStarting || recing) return;
+    if (activeMicSession || micStarting || recing || activeHoldToken) return;
+    const token = { pointerId: e.pointerId, released: false };
+    activeHoldToken = token;
     try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-    startMicRecording({ isHold: true, skipCountdown: true });
+    startMicRecording({ isHold: true, skipCountdown: true, holdToken: token });
   };
-  const onUp = e => {
+  const onEnd = e => {
+    if (!activeHoldToken) return;
+    if (e.pointerId != null && activeHoldToken.pointerId !== e.pointerId) return;
     e.preventDefault();
-    if (activeMicSession?.isHold || micStarting) stopMicRecording();
+    releaseHoldToken(activeHoldToken);
   };
   btn.addEventListener('pointerdown', onDown);
-  btn.addEventListener('pointerup', onUp);
-  btn.addEventListener('pointercancel', onUp);
+  btn.addEventListener('pointerup', onEnd);
+  btn.addEventListener('pointercancel', onEnd);
+  btn.addEventListener('lostpointercapture', onEnd);
   btn.addEventListener('contextmenu', e => e.preventDefault());
 }
 bindHoldButton($('holdRecBtn'));
 bindHoldButton($('mHoldBtn'));
 
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && activeHoldToken) releaseHoldToken(activeHoldToken);
+});
+window.addEventListener('blur', () => {
+  if (activeHoldToken) releaseHoldToken(activeHoldToken);
+});
+
 // 방금 녹음 인라인 퀵 바
 $('lastRecName').oninput = e => {
+  if (isRecordingBusy()) return;
   const s = ALL[lastRecordedSoundIdx];
   if (!s) return;
   const val = e.target.value.trim();
@@ -2050,9 +2260,11 @@ $('lastRecName').oninput = e => {
   }
 };
 $('lastRecPlay').onclick = () => {
+  if (isRecordingBusy()) return;
   if (ALL[lastRecordedSoundIdx]) play(lastRecordedSoundIdx, 0, null, true, 1);
 };
 $('lastRecRedo').onclick = () => {
+  if (isRecordingBusy() || recing) return;
   if (ALL[lastRecordedSoundIdx]) removeCustomSound(lastRecordedSoundIdx);
   startMicRecording({ isHold: false });
 };
@@ -2138,7 +2350,7 @@ function buildRuler(D) {
     const leftPct = (s / D) * 100;
     html += `<span class="ruler-tick" style="left:${leftPct}%">${s}초</span>`;
   }
-  return `<div class="ruler" id="ruler" title="여기를 클릭하거나 끌어서 재생 위치를 이동하세요">${html}</div>`;
+  return `<div class="ruler" id="ruler" title="여기를 탭해서 재생 위치를 이동하세요">${html}</div>`;
 }
 
 function draw() {
@@ -2173,8 +2385,8 @@ function draw() {
       const realWidthPct = Math.min(100 - leftPct, (c.len / D) * 100);
       const safeName = escapeHtml(s.n);
       const wfSvg = buildWaveformSvg(s.peaks, `hsl(${s.hue} 80% 42%)`, 'cue-wf');
-      const isSel = c.id === selectedCueId ? ' sel' : '';
-      return `<div class="cue${isSel}" data-id="${c.id}" style="--c:hsl(${s.hue} 78% 54%);left:${leftPct}%;width:max(28px,${realWidthPct}%);top:${38 + c.l * 34}px" title="${safeName} (${c.len.toFixed(1)}초 · 볼륨 ${Math.round((c.vol ?? 1) * 100)}%)">${wfSvg}<span class="cue-lbl">🎙️ ${safeName}</span></div>`;
+      const isSel = c.id === selectedCueId;
+      return `<div class="cue${isSel ? ' sel' : ''}" role="button" tabindex="0" aria-pressed="${isSel}" aria-label="${safeName}, ${fmt(c.t)} 위치, 길이 ${c.len.toFixed(1)}초" data-id="${c.id}" style="--c:hsl(${s.hue} 78% 54%);left:${leftPct}%;width:max(28px,${realWidthPct}%);top:${38 + c.l * 34}px" title="${safeName} (${c.len.toFixed(1)}초 · 볼륨 ${Math.round((c.vol ?? 1) * 100)}%)">${wfSvg}<span class="cue-lbl">🎙️ ${safeName}</span></div>`;
     }).join('');
 
   $('list').innerHTML = cues.map(c => {
@@ -2200,6 +2412,28 @@ function draw() {
       </li>`;
   }).join('');
 }
+
+// 키보드 포커스 접근성 (.cue)
+bar.addEventListener('focusin', e => {
+  const el = e.target.closest('.cue');
+  if (el) {
+    selectedCueId = +el.dataset.id;
+    bar.querySelectorAll('.cue').forEach(node => {
+      const sel = +node.dataset.id === selectedCueId;
+      node.classList.toggle('sel', sel);
+      node.setAttribute('aria-pressed', String(sel));
+    });
+  }
+});
+bar.addEventListener('keydown', e => {
+  const el = e.target.closest('.cue');
+  if (!el) return;
+  if (e.code === 'Enter') {
+    e.preventDefault();
+    const c = cues.find(x => x.id == el.dataset.id);
+    if (c) play(c.s, 0, null, true, c.vol ?? 1);
+  }
+});
 
 $('list').oninput = e => {
   const cid = e.target.dataset.vol;
@@ -2329,16 +2563,16 @@ function tick() {
   requestAnimationFrame(tick);
 }
 
-// ===== 드래그 성능 분리: 드래그 중 DOM 재생성 없이 left만 이동 =====
-let dragMode = null, dc = null;
+// ===== 태블릿 친화 제스처 구분: 손잡이/큐만 캡처, 빈 공간은 스크롤 허용 & 탭 시 이동, pointercancel 시 원복 =====
+let dragMode = null, dc = null, tapSeek = null;
+
 function tAt(e) {
   const r = bar.getBoundingClientRect();
   const D = v.duration || 10;
   return Math.min(D, Math.max(0, ((e.clientX - r.left) / r.width) * D));
 }
-function seekTo(e) {
+function seekToTime(t) {
   if (!v.src || !v.duration || recing) return;
-  const t = tAt(e);
   v.currentTime = t;
   const p = $('ph');
   if (p) p.style.left = (t / v.duration * 100) + '%';
@@ -2347,14 +2581,21 @@ function seekTo(e) {
 bar.onpointerdown = e => {
   if (recing) return;
   ensureAudio();
-  bar.setPointerCapture(e.pointerId);
-  if (e.target.closest('#phHandle') || e.target.closest('#ruler')) {
-    dragMode = 'seek'; seekTo(e); return;
+
+  // 1) 재생 헤드 손잡이만 즉시 캡처해 스크럽
+  if (e.target.closest('#phHandle')) {
+    try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+    dragMode = 'seek';
+    seekToTime(tAt(e));
+    return;
   }
+
+  // 2) 큐 막대 드래그만 캡처
   const el = e.target.closest('.cue');
   if (el && v.duration) {
     const c = cues.find(x => x.id == el.dataset.id);
     if (c) {
+      try { bar.setPointerCapture(e.pointerId); } catch (err) {}
       dragMode = 'cue';
       const tip = document.createElement('div');
       tip.className = 'drag-tip';
@@ -2365,12 +2606,18 @@ bar.onpointerdown = e => {
       return;
     }
   }
-  selectedCueId = null;
-  dragMode = 'seek'; seekTo(e);
-  draw();
+
+  // 3) 눈금자/빈 공간: 캡처하지 않아 확대 시 가로 스크롤 가능. 움직임 < 8px이면 탭 이동!
+  tapSeek = { x: e.clientX, y: e.clientY, pointerId: e.pointerId, t: tAt(e) };
 };
 
 bar.onpointermove = e => {
+  if (tapSeek && tapSeek.pointerId === e.pointerId) {
+    if (Math.hypot(e.clientX - tapSeek.x, e.clientY - tapSeek.y) > 8) {
+      tapSeek = null; // 스크롤 제스처로 판단
+    }
+    return;
+  }
   if (!dragMode) return;
   if (dragMode === 'cue' && dc) {
     const D = v.duration || 10;
@@ -2383,17 +2630,23 @@ bar.onpointermove = e => {
     dc.tip.style.left = pct + '%';
     dc.tip.textContent = fmt(nextT);
   } else if (dragMode === 'seek') {
-    seekTo(e);
+    seekToTime(tAt(e));
   }
 };
 
-bar.onpointerup = bar.onpointercancel = () => {
+bar.onpointerup = e => {
+  if (tapSeek && tapSeek.pointerId === e.pointerId) {
+    selectedCueId = null;
+    seekToTime(tapSeek.t);
+    draw();
+    tapSeek = null;
+    return;
+  }
   if (dragMode === 'cue' && dc) {
     const { c, tip, startT, moved } = dc;
     if (tip.parentNode) tip.remove();
     selectedCueId = c.id;
     if (moved) {
-      // 이동 전 상태가 undoStack에 들어가도록 임시 복원 후 푸시
       const finalT = c.t;
       c.t = startT;
       pushUndo('위치 이동');
@@ -2402,6 +2655,18 @@ bar.onpointerup = bar.onpointercancel = () => {
     } else {
       play(c.s, 0, null, true, c.vol ?? 1);
     }
+    draw();
+  }
+  dragMode = null;
+  dc = null;
+};
+
+// pointercancel 시 부분 이동을 저장하지 않고 원래 위치(startT)로 복원
+bar.onpointercancel = () => {
+  tapSeek = null;
+  if (dragMode === 'cue' && dc) {
+    dc.c.t = dc.startT;
+    if (dc.tip.parentNode) dc.tip.remove();
     draw();
   }
   dragMode = null;
@@ -2459,7 +2724,7 @@ document.addEventListener('keydown', e => {
   }
 }, true);
 
-// ===== 토스트 & 저장 모달 =====
+// ===== 토스트 & 저장 모달 (실제 <a> 다운로드 링크 + iPadOS 새 탭 폴백) =====
 function toast(m) {
   const t = $('toast');
   t.textContent = m;
@@ -2468,13 +2733,25 @@ function toast(m) {
   toast.h = setTimeout(() => t.classList.remove('on'), 3400);
 }
 
+function buildExportFileName() {
+  const rawAuthor = $('authorName').value.trim();
+  const safeAuthor = rawAuthor.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_');
+  const base = fname.replace(/\.[^.]+$/, '');
+  return (safeAuthor ? `${safeAuthor}_${base}` : base) + '-폴리완성본.' + exportFinalExt;
+}
+
+$('authorName').oninput = () => {
+  try { localStorage.setItem('foley_author_name', $('authorName').value.trim()); } catch (e) {}
+  $('os').download = buildExportFileName();
+};
+
 function ov(t, d, done) {
   $('ov').hidden = false;
   $('ot').textContent = t;
   $('od').textContent = d;
   $('os').hidden = !done;
   $('saveNameRow').hidden = !done;
-  $('retryWebmBtn').hidden = !done;
+  $('expAltRow').hidden = !done;
   $('pgw').hidden = done;
   $('etaTxt').hidden = done;
   $('expLiveWrap').hidden = done;
@@ -2485,29 +2762,21 @@ function ov(t, d, done) {
       $('expPrev').pause();
       $('expPrev').removeAttribute('src');
       $('expPrev').load();
+      $('os').removeAttribute('href');
+      $('openBlobLink').removeAttribute('href');
       if (exportBlobUrl) { URL.revokeObjectURL(exportBlobUrl); exportBlobUrl = null; }
       $('ov').hidden = true;
     };
   }
 }
 
-function saveBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-}
-
-// ===== 완성본 저장 =====
+// ===== 완성본 저장 (단일 try/finally 정리 + 단일 프레임 루프 + iPadOS 안전 다운로드) =====
 async function doExport(prefFmt = 'mp4') {
   ensureAudio();
   if (!v.src || !v.duration) { toast('먼저 영상을 골라 주세요.'); return; }
   if (recing) return;
   if (activeMicSession || countdownCancelFn) stopMicRecording();
 
-  // 비교 모드나 0.75배속 상태라면 저장 전에 정상 복원
   if (compareOrigMode) { compareOrigMode = false; applyOrigMuteUI(); }
   if (v.playbackRate !== 1) {
     v.playbackRate = 1;
@@ -2532,7 +2801,7 @@ async function doExport(prefFmt = 'mp4') {
   expCanvas.height = Math.round(vh * scale) & ~1;
   const ctx = expCanvas.getContext('2d');
 
-  if (!expCanvas.captureStream || !window.MediaRecorder) {
+  if (!expCanvas.captureStream || typeof window.MediaRecorder !== 'function') {
     toast('최신 크롬·엣지·사파리 브라우저에서 저장할 수 있어요.');
     return;
   }
@@ -2549,47 +2818,35 @@ async function doExport(prefFmt = 'mp4') {
     'video/webm'
   ];
   const ordered = prefFmt === 'webm' ? [...webmCands, ...mp4Cands] : [...mp4Cands, ...webmCands];
-  const mt = ordered.find(t => MediaRecorder.isTypeSupported(t));
+  const mt = typeof MediaRecorder.isTypeSupported === 'function'
+    ? ordered.find(t => MediaRecorder.isTypeSupported(t))
+    : null;
   const ext = mt && mt.startsWith('video/mp4') ? 'mp4' : 'webm';
 
   v.pause();
-  if (v.currentTime > 0) {
+  if (v.currentTime >= 0.05) {
     await new Promise(r => { v.addEventListener('seeked', r, { once: true }); v.currentTime = 0; });
   }
   try { ctx.drawImage(v, 0, 0, expCanvas.width, expCanvas.height); } catch (e) {}
 
-  // 저장 대기 중 실시간 화면 미리보기 표시
   $('expLiveWrap').innerHTML = '';
   $('expLiveWrap').appendChild(expCanvas);
 
-  const canvasStream = expCanvas.captureStream(30);
-  const combinedStream = new MediaStream([
-    ...canvasStream.getVideoTracks(),
-    ...DEST.stream.getAudioTracks()
-  ]);
-
-  let mr;
-  try {
-    mr = new MediaRecorder(
-      combinedStream,
-      mt ? { mimeType: mt, videoBitsPerSecond: 4000000, audioBitsPerSecond: 128000 } : undefined
-    );
-  } catch (err) {
-    mr = new MediaRecorder(combinedStream);
-  }
-  console.info('[Export] mimeType:', mr.mimeType || mt || 'browser-default');
-
+  let canvasStream = null;
+  let mr = null;
   const ch = [];
   let cancel = false;
   let exportAbortReason = null;
   let cuesScheduled = false;
-  let drawTimer = null;
+  let drawFallbackTimer = null;
   let drawRaf = null;
   let rvfcId = null;
   let watchdog = null;
+  let lastPaintMs = 0;
 
   const paintFrame = () => {
     if (!recing) return;
+    lastPaintMs = performance.now();
     try { ctx.drawImage(v, 0, 0, expCanvas.width, expCanvas.height); } catch (e) {}
   };
   const loopPaint = () => {
@@ -2602,8 +2859,6 @@ async function doExport(prefFmt = 'mp4') {
     paintFrame();
     if (v.requestVideoFrameCallback) rvfcId = v.requestVideoFrameCallback(loopRvfc);
   };
-
-  mr.ondataavailable = e => { if (e.data && e.data.size) ch.push(e.data); };
 
   if (exportBlobUrl) {
     URL.revokeObjectURL(exportBlobUrl);
@@ -2631,11 +2886,9 @@ async function doExport(prefFmt = 'mp4') {
       ? '⚠️ 다른 탭으로 이동해 녹화가 느려질 수 있어요. 이 탭으로 돌아와 주세요!'
       : '지금 만든 작품을 감상하며 잠시만 기다려 주세요! (탭을 닫지 마세요)';
   };
-  document.addEventListener('visibilitychange', onVisChange);
 
-  let finishExport;
+  let finishExport = () => {};
   const endPromise = new Promise(resolve => { finishExport = resolve; });
-
   const onEnded = () => finishExport('ended');
   const onError = () => { exportAbortReason = '영상 재생 오류가 발생했어요.'; finishExport('error'); };
   const onPause = () => {
@@ -2647,69 +2900,102 @@ async function doExport(prefFmt = 'mp4') {
   const onMrError = () => { exportAbortReason = '녹화 인코더 오류가 발생했어요.'; finishExport('mr-error'); };
   const onPlaying = () => scheduleAllExportCues();
 
-  v.addEventListener('ended', onEnded, { once: true });
-  v.addEventListener('error', onError, { once: true });
-  v.addEventListener('pause', onPause);
-  v.addEventListener('playing', onPlaying, { once: true });
-  mr.addEventListener('error', onMrError, { once: true });
-
-  $('oc').onclick = () => {
-    cancel = true;
-    v.pause();
-    finishExport('cancel');
-  };
-
-  recing = true;
-  if (v.requestVideoFrameCallback) rvfcId = v.requestVideoFrameCallback(loopRvfc);
-  loopPaint();
-  drawTimer = setInterval(paintFrame, 33);
-  mr.start(250);
-  last = -0.05;
-
-  const maxMs = Math.max(15000, Math.round((v.duration || 30) * 1500) + 5000);
-  watchdog = setTimeout(() => {
-    exportAbortReason = '영상 재생 시간이 초과되어 저장을 멈췄어요.';
-    finishExport('timeout');
-  }, maxMs);
-
   try {
-    await v.play();
-    scheduleAllExportCues();
-  } catch (e) {
-    if (!cancel) exportAbortReason = '브라우저가 재생을 시작하지 못했어요.';
-    finishExport('play-error');
+    canvasStream = expCanvas.captureStream(30);
+    const combinedStream = new MediaStream([
+      ...canvasStream.getVideoTracks(),
+      ...DEST.stream.getAudioTracks()
+    ]);
+
+    try {
+      mr = new MediaRecorder(
+        combinedStream,
+        mt ? { mimeType: mt, videoBitsPerSecond: 4000000, audioBitsPerSecond: 128000 } : undefined
+      );
+    } catch (err) {
+      mr = new MediaRecorder(combinedStream);
+    }
+    console.info('[Export] mimeType:', mr.mimeType || mt || 'browser-default');
+    mr.ondataavailable = e => { if (e.data && e.data.size) ch.push(e.data); };
+
+    document.addEventListener('visibilitychange', onVisChange);
+    v.addEventListener('ended', onEnded, { once: true });
+    v.addEventListener('error', onError, { once: true });
+    v.addEventListener('pause', onPause);
+    v.addEventListener('playing', onPlaying, { once: true });
+    mr.addEventListener('error', onMrError, { once: true });
+
+    $('oc').onclick = () => {
+      cancel = true;
+      v.pause();
+      finishExport('cancel');
+    };
+
+    recing = true;
+    syncBusyUI();
+
+    // 단일 메인 프레임 루프(RVFC 우선, 미지원 시 rAF) + 비가시 상태용 250ms 저부하 폴백
+    if (v.requestVideoFrameCallback) rvfcId = v.requestVideoFrameCallback(loopRvfc);
+    else loopPaint();
+    drawFallbackTimer = setInterval(() => {
+      if (recing && performance.now() - lastPaintMs > 120) paintFrame();
+    }, 250);
+
+    mr.start(250);
+    last = -0.05;
+
+    const maxMs = Math.max(15000, Math.round((v.duration || 30) * 1500) + 5000);
+    watchdog = setTimeout(() => {
+      exportAbortReason = '영상 재생 시간이 초과되어 저장을 멈췄어요.';
+      finishExport('timeout');
+    }, maxMs);
+
+    try {
+      await v.play();
+      scheduleAllExportCues();
+    } catch (e) {
+      if (!cancel) exportAbortReason = '브라우저가 재생을 시작하지 못했어요. 화면을 한 번 누른 뒤 다시 시도해 주세요.';
+      finishExport('play-error');
+    }
+
+    const endReason = await endPromise;
+    if (endReason === 'ended' && !cancel) {
+      await new Promise(r => setTimeout(r, 450));
+    }
+  } catch (err) {
+    console.error('Export failed:', err);
+    if (!cancel && !exportAbortReason) {
+      exportAbortReason = '이 브라우저에서 영상 저장을 시작하지 못했어요.';
+    }
+  } finally {
+    clearTimeout(watchdog);
+    v.removeEventListener('ended', onEnded);
+    v.removeEventListener('error', onError);
+    v.removeEventListener('pause', onPause);
+    v.removeEventListener('playing', onPlaying);
+    if (mr) mr.removeEventListener('error', onMrError);
+    document.removeEventListener('visibilitychange', onVisChange);
+
+    recing = false;
+    clearInterval(drawFallbackTimer);
+    cancelAnimationFrame(drawRaf);
+    if (rvfcId != null && v.cancelVideoFrameCallback) {
+      try { v.cancelVideoFrameCallback(rvfcId); } catch (e) {}
+    }
+
+    if (mr && mr.state !== 'inactive') {
+      await new Promise(r => {
+        mr.addEventListener('stop', r, { once: true });
+        try { mr.stop(); } catch (e) { r(); }
+      });
+    }
+    if (canvasStream) canvasStream.getTracks().forEach(t => t.stop());
+    if (!v.paused) v.pause();
+    $('expLiveWrap').innerHTML = '';
+    stopAll();
+    syncBusyUI();
   }
 
-  const endReason = await endPromise;
-  clearTimeout(watchdog);
-  v.removeEventListener('ended', onEnded);
-  v.removeEventListener('error', onError);
-  v.removeEventListener('pause', onPause);
-  v.removeEventListener('playing', onPlaying);
-  mr.removeEventListener('error', onMrError);
-  document.removeEventListener('visibilitychange', onVisChange);
-
-  if (endReason === 'ended' && !cancel) {
-    await new Promise(r => setTimeout(r, 450));
-  }
-
-  recing = false;
-  clearInterval(drawTimer);
-  cancelAnimationFrame(drawRaf);
-  if (rvfcId != null && v.cancelVideoFrameCallback) {
-    try { v.cancelVideoFrameCallback(rvfcId); } catch (e) {}
-  }
-
-  await new Promise(r => {
-    if (mr.state === 'inactive') return r();
-    mr.addEventListener('stop', r, { once: true });
-    try { mr.stop(); } catch (e) { r(); }
-  });
-  canvasStream.getTracks().forEach(t => t.stop());
-  if (!v.paused) v.pause();
-  $('expLiveWrap').innerHTML = '';
-
-  stopAll();
   if (cancel) {
     $('ov').hidden = true;
     toast('저장을 취소했어요.');
@@ -2721,7 +3007,7 @@ async function doExport(prefFmt = 'mp4') {
     return;
   }
 
-  const finalMime = mr.mimeType || mt || (ext === 'mp4' ? 'video/mp4' : 'video/webm');
+  const finalMime = (mr && mr.mimeType) || mt || (ext === 'mp4' ? 'video/mp4' : 'video/webm');
   const blob = new Blob(ch, { type: finalMime });
   if (blob.size < 1024) {
     $('ov').hidden = true;
@@ -2729,22 +3015,17 @@ async function doExport(prefFmt = 'mp4') {
     return;
   }
 
-  const finalExt = finalMime.includes('mp4') ? 'mp4' : 'webm';
+  exportFinalExt = finalMime.includes('mp4') ? 'mp4' : 'webm';
   exportBlobUrl = URL.createObjectURL(blob);
   $('expPrev').src = exportBlobUrl;
+  $('os').href = exportBlobUrl;
+  $('os').download = buildExportFileName();
+  $('openBlobLink').href = exportBlobUrl;
   ov('작품이 완성됐어요! 🎉', '미리보기를 확인하고 학번·모둠을 적어 저장하세요.', true);
-  $('retryWebmBtn').hidden = finalExt === 'webm';
+  $('retryWebmBtn').hidden = exportFinalExt === 'webm';
   $('retryWebmBtn').onclick = () => {
     $('expPrev').pause();
     doExport('webm');
-  };
-  $('os').onclick = () => {
-    const rawAuthor = $('authorName').value.trim();
-    try { localStorage.setItem('foley_author_name', rawAuthor); } catch (e) {}
-    const safeAuthor = rawAuthor.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_');
-    const base = fname.replace(/\.[^.]+$/, '');
-    const outName = (safeAuthor ? `${safeAuthor}_${base}` : base) + '-폴리완성본.' + finalExt;
-    saveBlob(blob, outName);
   };
 }
 
