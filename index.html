@@ -42,7 +42,8 @@ h1{
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .top p{margin:0;color:var(--mu);font-size:.84rem}
-.steps{display:flex;gap:8px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.top-right{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.steps{display:flex;gap:8px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 .steps li{
   display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;
   background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px 12px 4px 5px;
@@ -50,6 +51,15 @@ h1{
 .steps b{
   width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
   color:#fff;font-size:.72rem;background:linear-gradient(135deg,var(--ac),var(--ac2));
+}
+.qr-btn{
+  background:var(--card);border:1.5px solid color-mix(in srgb,var(--ac) 38%,var(--bd));
+  color:var(--ac);font-weight:800;font-size:.82rem;border-radius:999px;padding:7px 14px;
+  box-shadow:0 4px 14px color-mix(in srgb,var(--ac) 16%,transparent);white-space:nowrap;
+}
+.qr-btn:hover{
+  background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent;
+  transform:translateY(-1px);
 }
 .banner-wrap{max-width:1320px;margin:8px auto 0;padding:0 20px;display:grid;gap:8px}
 .proto-warn{
@@ -489,6 +499,20 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
 .trim-sliders label{display:flex;align-items:center;gap:8px}
 .trim-sliders input[type=range]{flex:1;width:auto}
 
+/* QR 크게 보기 모달 */
+.qr-dlg{max-width:520px;padding:24px}
+.qr-frame{
+  margin:14px auto 12px;padding:12px;border-radius:20px;background:#fff;
+  border:2px solid var(--bd);box-shadow:0 8px 24px rgba(29,22,51,.08);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.qr-frame svg{width:min(76vw,380px);height:min(76vw,380px);display:block}
+.qr-url{
+  font-size:.84rem;font-weight:700;color:var(--ac);background:var(--soft);
+  border:1px solid var(--bd);border-radius:10px;padding:8px 12px;
+  word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
 #toast{
   position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
   background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:12px;
@@ -505,11 +529,14 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
     <h1>폴리 아티스트 스튜디오</h1>
     <p>영상을 고르고 모둠 친구들과 직접 소리를 녹음해 작품을 만들어 보세요!</p>
   </div>
-  <ol class="steps">
-    <li><b>1</b>영상 고르기</li>
-    <li><b>2</b>효과음 녹음</li>
-    <li><b>3</b>타임라인 편집·저장</li>
-  </ol>
+  <div class="top-right">
+    <ol class="steps">
+      <li><b>1</b>영상 고르기</li>
+      <li><b>2</b>효과음 녹음</li>
+      <li><b>3</b>타임라인 편집·저장</li>
+    </ol>
+    <button id="qrBtn" class="qr-btn" type="button" title="학생 태블릿 접속용 QR 코드 크게 보기">📱 QR 접속</button>
+  </div>
 </div>
 
 <div class="banner-wrap">
@@ -642,7 +669,7 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
           <label class="opt-pill"><input type="checkbox" id="optTrim" checked> ✂️ 앞뒤 무음 자르기</label>
           <label class="opt-pill"><input type="checkbox" id="optNorm" checked> 🔊 볼륨 자동 보정</label>
           <label class="opt-pill"><input type="checkbox" id="dubMute" checked> 🔇 녹음 중 스피커 끄기</label>
-          <label class="opt-pill"><input type="checkbox" id="optNoisy"> 📢 시끄러운 교실 모드</label>
+          <label class="opt-pill"><input type="checkbox" id="optNoisy" checked> 📢 시끄러운 교실 모드</label>
         </div>
       </details>
 
@@ -716,6 +743,22 @@ kbd{font:inherit;font-size:.68rem;padding:1px 6px;border-radius:5px;border:1px s
       <button id="trimPrevBtn" type="button">▶ 구간 미리 듣기</button>
       <button id="trimCancelBtn" type="button">취소</button>
       <button id="trimApplyBtn" class="pri" type="button">✂️ 자르기 적용</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR 접속 모달 -->
+<div id="qrOv" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
+  <div class="dlg qr-dlg">
+    <h3 id="qrTitle">📱 QR 코드로 바로 접속하기</h3>
+    <p>태블릿이나 스마트폰 카메라로 아래 QR 코드를 스캔하세요!</p>
+    <div class="qr-frame" aria-label="https://hongho55.github.io/sciencs-poly4/ 접속 QR 코드">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h35v35H0z"/><path stroke="#111827" d="M3 3.5h7m2 0h1m3 0h1m2 0h1m1 0h3m1 0h7M3 4.5h1m5 0h1m4 0h5m1 0h2m1 0h1m1 0h1m5 0h1M3 5.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M3 6.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h6m1 0h1m1 0h1m1 0h3m1 0h1M3 7.5h1m1 0h3m1 0h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h3m1 0h1M3 8.5h1m5 0h1m1 0h1m1 0h1m3 0h4m4 0h1m5 0h1M3 9.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 10.5h1m6 0h2m1 0h1M3 11.5h1m1 0h5m2 0h1m2 0h3m2 0h1m1 0h1m2 0h5M3 12.5h3m1 0h2m1 0h3m1 0h4m2 0h8m3 0h1M4 13.5h1m4 0h3m1 0h2m3 0h2m1 0h1m2 0h3M4 14.5h1m5 0h1m4 0h1m1 0h1m5 0h2m1 0h3m1 0h1M7 15.5h3m3 0h2m1 0h1m1 0h3m2 0h1m4 0h2M5 16.5h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h9m3 0h1M4 17.5h1m1 0h8m1 0h1m1 0h4m2 0h1m1 0h1m2 0h2M4 18.5h5m1 0h2m2 0h1m10 0h2m3 0h1M4 19.5h3m1 0h5m2 0h2m1 0h1m1 0h3m1 0h1m3 0h2M3 20.5h1m2 0h1m1 0h1m2 0h2m3 0h1m2 0h5m1 0h3m1 0h1m1 0h1M3 21.5h1m1 0h5m1 0h1m2 0h5m1 0h1m2 0h1m2 0h1m2 0h1M3 22.5h1m2 0h2m2 0h1m1 0h3m2 0h1m1 0h1m2 0h2m2 0h1m3 0h1M3 23.5h1m1 0h3m1 0h2m1 0h1m7 0h1m2 0h5m1 0h3M11 24.5h1m2 0h3m2 0h1m3 0h1m3 0h5M3 25.5h7m2 0h1m1 0h10m1 0h1m1 0h3M3 26.5h1m5 0h1m1 0h3m1 0h2m1 0h2m2 0h2m3 0h1M3 27.5h1m1 0h3m1 0h1m1 0h2m4 0h2m1 0h1m2 0h5m1 0h3M3 28.5h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h2m3 0h4M3 29.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h7m1 0h6M3 30.5h1m5 0h1m2 0h1m1 0h1m3 0h1m4 0h1m3 0h2m1 0h1M3 31.5h7m1 0h1m2 0h1m5 0h1m8 0h1"/></svg>
+    </div>
+    <div class="qr-url" id="qrUrlText">https://hongho55.github.io/sciencs-poly4/</div>
+    <div class="acts">
+      <button id="qrCopyBtn" type="button">📋 주소 복사</button>
+      <button id="qrCloseBtn" class="pri" type="button">닫기</button>
     </div>
   </div>
 </div>
@@ -2673,6 +2716,28 @@ bar.onpointercancel = () => {
   dc = null;
 };
 
+// ===== QR 코드 모달 =====
+const APP_SHARE_URL = 'https://hongho55.github.io/sciencs-poly4/';
+$('qrBtn').onclick = () => { $('qrOv').hidden = false; };
+$('qrCloseBtn').onclick = () => { $('qrOv').hidden = true; };
+$('qrOv').onclick = e => { if (e.target === $('qrOv')) $('qrOv').hidden = true; };
+$('qrCopyBtn').onclick = async () => {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(APP_SHARE_URL);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = APP_SHARE_URL;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+    toast('📋 접속 주소를 복사했어요!');
+  } catch (e) {
+    toast('주소를 길게 눌러 복사해 주세요.');
+  }
+};
+
 // ===== 키보드 단축키 =====
 function isTypingTarget(el) {
   if (!el) return false;
@@ -2686,8 +2751,13 @@ function isTypingTarget(el) {
 }
 
 document.addEventListener('keydown', e => {
+  if (e.code === 'Escape' && !$('qrOv').hidden) {
+    e.preventDefault();
+    $('qrOv').hidden = true;
+    return;
+  }
   if (isTypingTarget(e.target)) return;
-  const modalOpen = !$('ov').hidden || !$('trimOv').hidden;
+  const modalOpen = !$('ov').hidden || !$('trimOv').hidden || !$('qrOv').hidden;
 
   if ((e.metaKey || e.ctrlKey) && e.code === 'KeyZ' && !e.shiftKey) {
     if (!modalOpen && !recing) { e.preventDefault(); doUndo(); }
